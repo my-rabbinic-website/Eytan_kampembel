@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>אתר הנצחה ומורשת | איתן קמפבל ז"ל</title>
    
     <!-- Google Fonts: Premium selection -->
@@ -25,23 +25,43 @@
                     },
                     colors: {
                         masada: {
-                            sand: '#F7F5F0',      // Premium soft sand
-                            light: '#E6DFD3',     // Elegant parchment
-                            gold: '#D4AF37',      // True Gold
-                            copper: '#C48245',    // Refined Copper
-                            rust: '#9C5535',      // Desert rust
-                            stone: '#3A322C',     // Warm dark stone
-                            dark: '#141210',      // Almost black, warm tint
-                            night: '#0A0908'      // Deepest onyx
+                            sand: '#F7F5F0',      // Cleaner, softer sand
+                            light: '#E6DFD3',     // Refined parchment
+                            gold: '#C5A059',      // Softer, more elegant gold
+                            copper: '#B36A38',    // Deep copper
+                            rust: '#8A4528',      // Desert rust
+                            stone: '#2C2723',     // Warm dark stone
+                            dark: '#1A1816',      // Very dark warm gray
+                            night: '#0C0A09'      // Deepest onyx
                         }
                     },
                     boxShadow: {
-                        'premium': '0 10px 40px -10px rgba(0,0,0,0.08)',
-                        'gold-glow': '0 0 30px rgba(212, 175, 55, 0.15)',
-                        'gold-glow-strong': '0 0 40px rgba(212, 175, 55, 0.4)',
+                        'premium': '0 30px 60px -15px rgba(0,0,0,0.15)',
+                        'gold-glow': '0 0 40px rgba(197, 160, 89, 0.15)',
+                        'gold-glow-strong': '0 0 60px rgba(197, 160, 89, 0.3)',
+                        'inner-gold': 'inset 0 0 20px rgba(197,160,89,0.05)',
                     },
                     backgroundImage: {
-                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')",
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.35%22/%3E%3C/svg%3E')",
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-medium': 'float 6s ease-in-out infinite reverse',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) translateX(0)' },
+                            '25%': { transform: 'translateY(-15px) translateX(10px)' },
+                            '50%': { transform: 'translateY(-25px) translateX(-5px)' },
+                            '75%': { transform: 'translateY(-10px) translateX(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.5, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.05)' },
+                        }
                     }
                 }
             }
@@ -50,419 +70,502 @@
 
     <style>
         /* Smooth scrolling & Base setup */
-        html { scroll-behavior: smooth; }
+        html { 
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+            background-color: #0C0A09; /* Prevents white flash */
+        }
         
         body {
             background-color: #F7F5F0;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Subtle Noise Overlay for premium texture */
+        /* Custom Scrollbar for Premium Look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0C0A09; }
+        ::-webkit-scrollbar-thumb { background: #2C2723; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+        /* Subtle Noise Overlay for Texture */
         .texture-overlay {
-            position: fixed;
-            inset: 0;
-            background-image: var(--tw-bg-image);
-            opacity: 0.02;
-            pointer-events: none;
-            z-index: 9999;
+            position: fixed; inset: 0; background-image: var(--tw-bg-image);
+            opacity: 0.03; pointer-events: none; z-index: 9999;
+            mix-blend-mode: multiply;
         }
 
-        /* Reveal Animations */
+        /* Fluid Typography */
+        .fluid-title { font-size: clamp(3.5rem, 10vw, 11rem); line-height: 0.85; }
+        .fluid-subtitle { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.1; }
+        .fluid-text { font-size: clamp(1rem, 2vw, 1.25rem); }
+
+        /* Hardware Accelerated Animations */
         .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
         .reveal-left {
-            opacity: 0;
-            transform: translateX(40px);
-            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            opacity: 0; transform: translateX(50px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
-        .reveal-left.active { opacity: 1; transform: translateX(0); }
-
         .reveal-right {
-            opacity: 0;
-            transform: translateX(-40px);
-            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            opacity: 0; transform: translateX(-50px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
-        .reveal-right.active { opacity: 1; transform: translateX(0); }
-
+        
+        .active { opacity: 1 !important; transform: translate(0, 0) !important; }
+        
         .delay-100 { transition-delay: 100ms; }
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
 
-        /* Parallax Backgrounds */
+        /* Parallax & Backgrounds */
         .parallax-hero {
-            background-image: linear-gradient(to bottom, rgba(10, 9, 8, 0.3), rgba(10, 9, 8, 0.95)), url('https://images.unsplash.com/photo-1544199583-04987f2824e4?auto=format&fit=crop&q=80&w=2500');
-            background-attachment: fixed;
-            background-position: center 20%;
-            background-size: cover;
+            background-image: linear-gradient(to bottom, rgba(12, 10, 9, 0.3), rgba(12, 10, 9, 0.95)), url('https://images.unsplash.com/photo-1544199583-04987f2824e4?auto=format&fit=crop&q=80&w=2500');
+            background-attachment: fixed; background-position: center top; background-size: cover;
+        }
+        .parallax-vision {
+            background-image: linear-gradient(to right, rgba(12, 10, 9, 0.9), rgba(12, 10, 9, 0.7)), url('https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&q=80&w=2500');
+            background-attachment: fixed; background-position: center; background-size: cover;
+        }
+        .parallax-masada {
+            background-image: linear-gradient(to top, #0C0A09, rgba(12, 10, 9, 0.7)), url('https://images.unsplash.com/photo-1601389816027-e4359489fdfc?auto=format&fit=crop&q=80&w=2500');
+            background-attachment: fixed; background-position: center; background-size: cover;
         }
         
-        .parallax-masada {
-            background-image: linear-gradient(to right, rgba(10, 9, 8, 0.95), rgba(20, 18, 16, 0.8)), url('https://images.unsplash.com/photo-1601389816027-e4359489fdfc?auto=format&fit=crop&q=80&w=2500');
-            background-attachment: fixed;
-            background-position: center;
-            background-size: cover;
-        }
-
-        /* Particles */
-        .particles-container {
-            position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none;
-        }
-        .particle {
-            position: absolute;
-            background-color: rgba(212, 175, 55, 0.5);
-            border-radius: 50%;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-            animation: float 20s infinite linear;
-        }
-        @keyframes float {
-            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(-10vh) translateX(150px); opacity: 0; }
-        }
-
-        /* Premium Glassmorphism */
-        .glass-premium {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
-        }
-        .glass-dark {
-            background: rgba(20, 18, 16, 0.65);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(212, 175, 55, 0.1);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Timeline Line */
-        .timeline-line::before {
-            content: '';
-            position: absolute; top: 0; bottom: 0; right: 50%; width: 1px;
-            background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.6), rgba(196, 130, 69, 0.6), transparent);
-            transform: translateX(50%);
-        }
         @media (max-width: 768px) {
-            .timeline-line::before { right: 28px; transform: none; }
+            .parallax-hero, .parallax-vision, .parallax-masada { background-attachment: scroll; }
         }
 
-        /* Custom text selection */
-        ::selection { background: #D4AF37; color: #0A0908; }
+        /* Glassmorphism Elements */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-dark {
+            background: rgba(12, 10, 9, 0.6); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(197, 160, 89, 0.15);
+        }
 
-        /* Gallery Image Hover */
-        .gallery-item {
-            cursor: pointer;
-            overflow: hidden;
-            border-radius: 0.5rem;
-            position: relative;
-        }
-        .gallery-img {
-            transition: all 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-            filter: grayscale(20%) sepia(10%);
-        }
-        .gallery-item:hover .gallery-img {
-            transform: scale(1.08);
-            filter: grayscale(0%) sepia(0%);
-        }
+        /* Selection */
+        ::selection { background: #C5A059; color: #0C0A09; }
+
+        /* Gallery Hover Effects */
+        .gallery-item { cursor: pointer; overflow: hidden; position: relative; border-radius: 2px; }
+        .gallery-img { transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1s ease; filter: grayscale(40%) contrast(110%); }
+        .gallery-item:hover .gallery-img { transform: scale(1.08); filter: grayscale(0%) contrast(105%); }
         .gallery-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border: 1px solid rgba(212, 175, 55, 0);
-            transition: all 0.5s ease;
-            pointer-events: none;
-            border-radius: 0.5rem;
+            content: ''; position: absolute; inset: 0; border: 1px solid rgba(197, 160, 89, 0);
+            transition: all 0.6s ease; pointer-events: none; z-index: 10;
         }
-        .gallery-item:hover::after {
-            border: 2px solid rgba(212, 175, 55, 0.6);
-            inset: 10px;
-        }
+        .gallery-item:hover::after { border: 1px solid rgba(197, 160, 89, 0.6); inset: 10px; }
 
-        /* Loader */
-        .loader-ring {
-            display: inline-block; width: 40px; height: 40px;
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
         }
+        .menu-link-animate { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        #mobile-menu.active .menu-link-animate { opacity: 1; transform: translateY(0); }
+        
+        /* Loading Spinner */
+        .loader-ring { display: inline-block; width: 30px; height: 30px; }
         .loader-ring:after {
-            content: " "; display: block; width: 32px; height: 32px; margin: 4px;
-            border-radius: 50%; border: 3px solid #D4AF37;
-            border-color: #D4AF37 transparent #D4AF37 transparent;
+            content: " "; display: block; width: 24px; height: 24px; margin: 3px;
+            border-radius: 50%; border: 2px solid #C5A059;
+            border-color: #C5A059 transparent #C5A059 transparent;
             animation: loader-ring 1.2s linear infinite;
         }
         @keyframes loader-ring { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Custom Input Autofill fix */
+        input:-webkit-autofill, textarea:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0px 1000px #0C0A09 inset !important;
+            -webkit-text-fill-color: #F7F5F0 !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        
+        /* Drop Cap for articles */
+        .drop-cap::first-letter {
+            float: right; font-size: 5rem; line-height: 0.8; padding-left: 0.5rem;
+            padding-top: 0.2rem; color: #C5A059; font-family: 'Frank Ruhl Libre', serif; font-weight: 700;
+        }
     </style>
 </head>
-<body class="text-masada-dark font-sans antialiased">
+<body class="text-masada-dark font-sans antialiased selection:bg-masada-gold selection:text-masada-night">
+    <!-- Global Texture -->
     <div class="texture-overlay bg-noise"></div>
 
-    <!-- Sticky Navigation -->
-    <nav class="fixed w-full z-50 transition-all duration-500 border-b border-transparent" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-            <div class="text-white font-serif text-2xl tracking-wider font-bold drop-shadow-md flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
-                איתן קמפבל <span class="text-masada-gold text-lg font-sans font-normal opacity-80">ז"ל</span>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-700 border-b border-transparent" id="navbar">
+        <div class="max-w-[90rem] mx-auto px-6 lg:px-12 py-5 lg:py-6 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="text-white font-serif text-xl md:text-2xl tracking-widest font-bold flex items-center gap-2 cursor-pointer z-50 relative group" onclick="window.scrollTo(0,0)">
+                <span class="group-hover:text-masada-gold transition-colors duration-500">איתן קמפבל</span>
+                <span class="text-masada-gold text-base md:text-lg font-sans font-light opacity-80">ז"ל</span>
             </div>
+            
             <!-- Desktop Menu -->
-            <div class="hidden lg:flex gap-10 text-white/90 text-sm font-semibold tracking-widest uppercase items-center">
-                <a href="#about" class="hover:text-masada-gold transition-colors duration-300 relative group">
+            <div class="hidden lg:flex gap-10 text-white/90 text-sm font-medium tracking-[0.15em] uppercase items-center">
+                <a href="#about" class="hover:text-masada-gold transition-colors duration-300 relative group py-2">
                     האיש והאגדה
-                    <span class="absolute -bottom-2 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-300 group-hover:w-full"></span>
+                    <span class="absolute bottom-0 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-500 group-hover:w-full"></span>
                 </a>
-                <a href="#timeline" class="hover:text-masada-gold transition-colors duration-300 relative group">
+                <a href="#vision" class="hover:text-masada-gold transition-colors duration-300 relative group py-2">
+                    רוח המדבר
+                    <span class="absolute bottom-0 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-500 group-hover:w-full"></span>
+                </a>
+                <a href="#timeline" class="hover:text-masada-gold transition-colors duration-300 relative group py-2">
                     תחנות חייו
-                    <span class="absolute -bottom-2 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-300 group-hover:w-full"></span>
+                    <span class="absolute bottom-0 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-500 group-hover:w-full"></span>
                 </a>
-                <a href="#masada" class="hover:text-masada-gold transition-colors duration-300 relative group">
+                <a href="#masada" class="hover:text-masada-gold transition-colors duration-300 relative group py-2">
                     מורשת המצדה
-                    <span class="absolute -bottom-2 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-300 group-hover:w-full"></span>
+                    <span class="absolute bottom-0 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-500 group-hover:w-full"></span>
                 </a>
-                <a href="#music" class="hover:text-masada-gold transition-colors duration-300 relative group">
-                    יקיר ערד
-                    <span class="absolute -bottom-2 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#gallery" class="hover:text-masada-gold transition-colors duration-300 relative group">
+                <a href="#gallery" class="hover:text-masada-gold transition-colors duration-300 relative group py-2">
                     גלריה
-                    <span class="absolute -bottom-2 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-300 group-hover:w-full"></span>
+                    <span class="absolute bottom-0 right-0 w-0 h-[1px] bg-masada-gold transition-all duration-500 group-hover:w-full"></span>
                 </a>
-                <a href="#guestbook" class="px-6 py-2 border border-masada-gold/50 text-masada-gold hover:bg-masada-gold hover:text-masada-night rounded-full transition-all duration-500 shadow-[0_0_15px_rgba(212,175,55,0.1)] hover:shadow-gold-glow">
+                <a href="#guestbook" class="ml-2 px-8 py-2.5 border border-masada-gold/30 text-masada-gold hover:bg-masada-gold hover:text-masada-night rounded-full transition-all duration-500 hover:shadow-gold-glow">
                     ספר מבקרים
                 </a>
             </div>
-            <!-- Mobile Menu Icon (Simplified for focus) -->
-            <div class="lg:hidden text-white text-2xl">
-                <i class="fas fa-bars"></i>
-            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="lg:hidden text-white focus:outline-none z-50 relative p-2 flex flex-col justify-center items-center w-10 h-10" aria-label="Toggle Menu">
+                <div class="w-6 h-[2px] bg-white transition-all duration-300 origin-center absolute" id="bar1" style="transform: translateY(-6px);"></div>
+                <div class="w-6 h-[2px] bg-white transition-all duration-300 origin-center absolute" id="bar2"></div>
+                <div class="w-6 h-[2px] bg-white transition-all duration-300 origin-center absolute" id="bar3" style="transform: translateY(6px);"></div>
+            </button>
         </div>
     </nav>
 
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-masada-night/98 z-40 opacity-0 invisible flex flex-col justify-center items-center">
+        <!-- Decorative bg elements -->
+        <div class="absolute top-[-10%] right-[-10%] w-[50vh] h-[50vh] bg-masada-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[50vh] h-[50vh] bg-masada-copper/5 rounded-full blur-3xl"></div>
+        
+        <div class="flex flex-col items-center gap-8 text-2xl md:text-3xl font-serif text-white w-full px-6 z-10 relative">
+            <a href="#about" class="menu-link-animate hover:text-masada-gold transition-colors" style="transition-delay: 100ms;">האיש והאגדה</a>
+            <a href="#vision" class="menu-link-animate hover:text-masada-gold transition-colors" style="transition-delay: 150ms;">רוח המדבר</a>
+            <a href="#timeline" class="menu-link-animate hover:text-masada-gold transition-colors" style="transition-delay: 200ms;">תחנות חייו</a>
+            <a href="#masada" class="menu-link-animate hover:text-masada-gold transition-colors" style="transition-delay: 250ms;">מורשת המצדה</a>
+            <a href="#gallery" class="menu-link-animate hover:text-masada-gold transition-colors" style="transition-delay: 300ms;">גלריה</a>
+            <a href="#guestbook" class="menu-link-animate mt-8 px-12 py-3 border border-masada-gold/50 text-masada-gold rounded-full text-xl" style="transition-delay: 400ms;">ספר מבקרים</a>
+        </div>
+        
+        <div class="absolute bottom-12 text-masada-gold/30 flex gap-6 text-lg menu-link-animate" style="transition-delay: 500ms;">
+            <i class="fas fa-leaf hover:text-masada-gold transition-colors"></i>
+            <i class="fas fa-mountain hover:text-masada-gold transition-colors"></i>
+            <i class="fas fa-music hover:text-masada-gold transition-colors"></i>
+        </div>
+    </div>
+
     <!-- Hero Section -->
-    <header class="relative w-full h-screen parallax-hero flex flex-col justify-center items-center text-center px-4 overflow-hidden">
-        <div class="particles-container" id="particles"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-masada-night/20 to-transparent"></div>
+    <header class="relative w-full h-[100dvh] min-h-[600px] parallax-hero flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+        
+        <!-- Magic Dust Particles -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[20%] left-[15%] w-1.5 h-1.5 bg-masada-gold rounded-full animate-float-slow opacity-60 shadow-[0_0_10px_#C5A059]"></div>
+            <div class="absolute top-[60%] right-[20%] w-2 h-2 bg-masada-copper rounded-full animate-float-medium opacity-40 blur-[1px]"></div>
+            <div class="absolute top-[70%] left-[30%] w-1 h-1 bg-white rounded-full animate-float-fast opacity-50"></div>
+            <div class="absolute top-[30%] right-[30%] w-2 h-2 bg-masada-gold rounded-full animate-float-slow opacity-30 shadow-[0_0_15px_#C5A059] delay-700"></div>
+            <div class="absolute bottom-[20%] right-[10%] w-1.5 h-1.5 bg-white rounded-full animate-float-medium opacity-60 delay-1000"></div>
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-masada-night/40 to-transparent z-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-masada-night/50 to-transparent z-0"></div>
        
-        <div class="z-10 max-w-5xl mx-auto mt-20 reveal active">
-            <p class="text-masada-gold tracking-[0.5em] uppercase text-sm md:text-lg mb-6 font-light drop-shadow-lg opacity-90">
-                קולו של ההר, מנגינת המדבר
-            </p>
-            <h1 class="text-7xl md:text-8xl lg:text-[12rem] font-serif text-white mb-6 leading-none font-bold tracking-tight" style="text-shadow: 0 15px 40px rgba(0,0,0,0.9);">
-                איתן קמפבל
-            </h1>
-           
-            <div class="flex items-center justify-center gap-6 my-12 opacity-80">
-                <div class="h-[1px] w-20 md:w-40 bg-gradient-to-r from-transparent to-masada-gold"></div>
-                <div class="w-3 h-3 rotate-45 border border-masada-gold bg-transparent"></div>
-                <div class="h-[1px] w-20 md:w-40 bg-gradient-to-l from-transparent to-masada-gold"></div>
+        <div class="z-10 w-full max-w-7xl mx-auto mt-12 md:mt-16 flex flex-col items-center">
+            
+            <div class="reveal active flex flex-col items-center">
+                <p class="text-masada-gold tracking-[0.4em] uppercase text-xs md:text-sm font-medium mb-6 md:mb-8 drop-shadow-md">
+                    קולו של ההר, מנגינת המדבר
+                </p>
+                
+                <h1 class="fluid-title font-serif text-white mb-6 font-bold drop-shadow-[0_20px_40px_rgba(0,0,0,0.9)]">
+                    איתן קמפבל ז''ל
+                </h1>
             </div>
            
-            <h2 class="text-2xl md:text-4xl text-masada-light font-serif mb-8 drop-shadow-xl font-light tracking-wide">
-                מנהל האתר מצדה, יקיר העיר ערד
-            </h2>
-            <p class="text-lg md:text-2xl text-gray-300 font-sans max-w-3xl mx-auto font-light leading-relaxed opacity-80">
-                "איש של אדמה ואנשים, שאהבתו למדבר נחקקה באבן לנצח."
-            </p>
+            <div class="reveal active delay-100 flex items-center justify-center gap-4 md:gap-8 my-6 md:my-10 w-full max-w-[200px] md:max-w-md opacity-80">
+                <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-masada-gold/80"></div>
+                <div class="w-2 h-2 md:w-2.5 md:h-2.5 rotate-45 border border-masada-gold bg-transparent"></div>
+                <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-masada-gold/80"></div>
+            </div>
+           
+            <div class="reveal active delay-200 flex flex-col items-center">
+                <h2 class="text-xl md:text-3xl lg:text-4xl text-masada-light font-serif mb-6 drop-shadow-xl font-light tracking-wide px-4 text-center">
+                    מנהל אתר מצדה, יקיר העיר ערד
+                </h2>
+                <p class="fluid-text text-gray-300/90 font-sans max-w-sm md:max-w-2xl lg:max-w-3xl mx-auto font-light leading-relaxed px-4 text-center">
+                    "איש של אדמה ואנשים, שאהבתו העמוקה למדבר ולמורשת נחקקה באבן לנצח."
+                </p>
+            </div>
         </div>
        
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3 reveal active delay-300 z-20">
-            <a href="#about" class="w-8 h-14 border border-white/30 rounded-full flex justify-center p-1 hover:border-masada-gold transition-colors duration-500 backdrop-blur-sm group">
-                <div class="w-1 h-3 bg-masada-gold rounded-full animate-bounce mt-1.5 opacity-80 group-hover:opacity-100"></div>
+        <!-- Animated Mouse Scroll Indicator -->
+        <div class="absolute bottom-8 md:bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center reveal active delay-400 z-20">
+            <a href="#about" class="w-6 h-10 md:w-7 md:h-12 border border-white/20 rounded-full flex justify-center p-1 hover:border-masada-gold transition-colors duration-500 group">
+                <div class="w-1 h-2 md:h-2.5 bg-masada-gold rounded-full animate-bounce mt-1 opacity-70 group-hover:opacity-100 group-hover:shadow-gold-glow"></div>
             </a>
         </div>
     </header>
 
-    <!-- Introduction / About Section -->
-    <section id="about" class="py-32 px-6 relative bg-masada-sand overflow-hidden">
-        <!-- Decorative subtle elements -->
-        <div class="absolute -right-64 -top-64 w-[600px] h-[600px] bg-masada-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute -left-32 bottom-0 w-[400px] h-[400px] bg-masada-copper/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 lg:py-40 px-6 lg:px-12 relative bg-masada-sand overflow-hidden">
+        <!-- Abstract gradient orbs -->
+        <div class="absolute top-0 right-0 w-[400px] lg:w-[600px] h-[400px] lg:h-[600px] bg-gradient-radial from-masada-gold/5 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="flex flex-col lg:flex-row gap-24 items-center">
+        <div class="max-w-[85rem] mx-auto relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
                
-                <!-- Image Side with Refined Frame -->
-                <div class="w-full lg:w-1/2 reveal-right">
-                    <div class="relative p-4 bg-white shadow-premium z-10 rounded-sm">
-                        <div class="absolute -inset-4 border border-masada-gold/30 -z-10 transform -rotate-2 transition duration-1000 hover:rotate-0"></div>
-                        <div class="absolute -inset-2 bg-masada-light/50 -z-20 transform rotate-1"></div>
+                <!-- Image Composition -->
+                <div class="w-full lg:w-5/12 reveal-right relative">
+                    <div class="relative bg-white p-3 md:p-4 shadow-premium rounded-sm z-10 transform transition-transform duration-700 hover:-translate-y-2">
+                        <!-- Decorative borders -->
+                        <div class="absolute -inset-4 md:-inset-5 border border-masada-gold/30 -z-10 rounded-sm"></div>
+                        <div class="absolute inset-0 border border-black/5 z-20 pointer-events-none"></div>
                         
-                        <img src="https://www.goarad.co.il/wp-content/uploads/thumbs/972013_47718_96821-37bp87jwf14mhg6tzl3rpc.jpg" alt="איתן קמפבל ז&quot;ל" class="w-full aspect-[4/5] object-cover filter brightness-[0.95] contrast-[1.05]">
+                        <!-- Main Image -->
+                        <img src="https://i.ytimg.com/vi/j0GvYrNug1k/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgWShVMA8=&rs=AOn4CLDN2rYvzOaUQ7Nammc62wOE8yFtAQ" alt="איתן קמפבל בדיוקן" class="w-full h-auto aspect-[3/4] object-cover filter contrast-[1.05] sepia-[0.1]">
                        
-                        <!-- Floating premium badge -->
-                        <div class="absolute -bottom-8 -left-8 bg-masada-night text-masada-gold px-8 py-6 shadow-2xl border-t-2 border-masada-gold hidden md:block">
-                            <p class="font-serif text-4xl font-bold tracking-wider">1955 - 2025</p>
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-4 md:-bottom-8 md:-left-8 bg-masada-night text-masada-gold px-8 py-4 md:px-10 md:py-5 shadow-2xl border border-white/10 backdrop-blur-sm">
+                            <p class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-center">1955<span class="text-white/20 mx-2 md:mx-3 font-sans">|</span>2025</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Text Content -->
-                <div class="w-full lg:w-1/2 space-y-12 reveal-left">
-                    <div class="inline-flex items-center gap-4 border-b border-masada-gold/30 pb-3">
+                <!-- Typography Content -->
+                <div class="w-full lg:w-7/12 space-y-8 md:space-y-10 reveal-left mt-8 lg:mt-0">
+                    <div class="inline-flex items-center gap-4 border-b border-masada-gold/20 pb-3">
                         <i class="fas fa-leaf text-masada-copper text-sm"></i>
-                        <span class="text-masada-stone font-semibold tracking-[0.2em] text-sm uppercase">סיפור של אהבה לארץ</span>
+                        <span class="text-masada-stone font-semibold tracking-[0.2em] text-xs md:text-sm uppercase">האיש והאגדה</span>
                     </div>
 
-                    <h2 class="text-5xl md:text-7xl font-serif text-masada-dark leading-[1.15]">
+                    <h2 class="fluid-subtitle font-serif text-masada-night font-bold">
                         מורשת שחקוקה <br>
-                        <span class="text-masada-copper italic">באבן וברוח</span>
+                        <span class="text-masada-copper italic font-light pr-2">באבן וברוח</span>
                     </h2>
                    
-                    <div class="text-xl text-masada-stone leading-loose space-y-6 font-light">
-                        <p class="first-letter:text-7xl first-letter:font-serif first-letter:text-masada-gold first-letter:ml-4 first-letter:float-right first-letter:leading-[0.8] first-letter:mt-2">
-                            איתן קמפבל לא היה רק מנהל; הוא היה הלב הפועם של המקומות בהם דרך. את חלקה הארי של שנותיו הוא הקדיש לשימור, פיתוח והנגשת המורשת הישראלית, מתוך אהבה עמוקה, שורשית ובלתי מתפשרת לנוף המדברי.
+                    <div class="text-lg md:text-xl text-masada-stone/80 leading-relaxed md:leading-[2] space-y-6 font-light">
+                        <p class="drop-cap">
+                            איתן קמפבל לא היה רק מנהל; הוא היה הלב הפועם של המקומות בהם עבר. את רוב שנותיו הקדיש לשימור, פיתוח והנגשת המורשת הישראלית, מתוך אהבה עמוקה, שורשית ובלתי מתפשרת לנוף המדברי הקשוח והיפהפה.
                         </p>
                         <p>
-                            הוא היה בן הארץ מבחירה עמוקה, שורשי ומחובר בכל נימי נפשו לאדמת המדבר שעטפה את חייו בערד ובמצדה. איתן היה איש של אבנים והיסטוריה, אך לא פחות מכך - אדם של אנשים. אדם מאיר פנים, נטול אגו, בעל ידע פנומנלי.
-                        </p>
-                        <p class="pl-6 border-r-2 border-masada-gold/50 text-masada-dark/80 italic">
-                            "חיוכו הרחב, חוש ההומור שלו, והגיטרה שתמיד הייתה בקרבת מקום, הפכו אותו לדמות בלתי נשכחת שמחברת בין עבר, הווה ועתיד."
+                            הוא היה בן הארץ מבחירה עמוקה. אדם ששורשיו נאחזו באדמת המדבר שעטפה את חייו בערד ובמצדה. איש של אבנים, היסטוריה וארכיאולוגיה, אך הרבה לפני כן - אדם של אנשים, מאיר פנים, בעל ידע פנומנלי ורוחב לב נדיר.
                         </p>
                     </div>
+
+                    <div class="pt-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Masada_silhouette.svg/1200px-Masada_silhouette.svg.png" alt="צללית מצדה" class="h-10 opacity-20 filter grayscale invert-[0.8]">
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Philosophy (Parallax Quote) -->
+    <section id="vision" class="py-32 md:py-48 relative parallax-vision flex items-center justify-center overflow-hidden border-y border-masada-gold/20">
+        <div class="absolute inset-0 bg-masada-night/80 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-masada-night via-transparent to-masada-night opacity-90"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center reveal">
+            <i class="fas fa-quote-right text-5xl md:text-7xl text-masada-gold/30 mb-8 md:mb-12 inline-block transform -scale-x-100"></i>
+            
+            <h2 class="text-2xl md:text-4xl lg:text-5xl font-serif text-white leading-relaxed md:leading-tight font-light mb-8 md:mb-12 text-shadow-lg">
+                "חיוכו הרחב, חוש ההומור הייחודי, והגיטרה שתמיד הייתה בקרבת מקום – הפכו אותו לדמות בלתי נשכחת שמחברת בעבותות בין עבר, הווה ועתיד."
+            </h2>
+            
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-px bg-masada-gold/50"></div>
+                <span class="text-masada-gold tracking-[0.2em] text-sm md:text-base uppercase font-medium">איש ההר מתוך זיכרונות אוהביו</span>
+                <div class="w-12 h-px bg-masada-gold/50"></div>
             </div>
         </div>
     </section>
 
     <!-- Timeline Section -->
-    <section id="timeline" class="py-32 bg-white relative">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-28 reveal">
-                <span class="text-masada-copper font-semibold tracking-[0.2em] uppercase text-sm mb-4 block">ציוני דרך</span>
-                <h2 class="text-5xl md:text-7xl font-serif text-masada-dark">תחנות חייו</h2>
-                <div class="w-16 h-[1px] bg-masada-gold mx-auto mt-8"></div>
+    <section id="timeline" class="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden">
+        <div class="max-w-[85rem] mx-auto px-6 lg:px-12">
+            
+            <div class="text-center mb-20 md:mb-32 reveal">
+                <span class="text-masada-copper font-semibold tracking-[0.2em] uppercase text-xs md:text-sm mb-4 block">מסע חיים</span>
+                <h2 class="fluid-subtitle font-serif text-masada-night font-bold">תחנות חייו</h2>
+                <div class="w-16 md:w-24 h-[2px] bg-gradient-to-r from-transparent via-masada-gold to-transparent mx-auto mt-8"></div>
             </div>
 
-            <div class="relative timeline-line">
+            <!-- Responsive Timeline Container -->
+            <div class="relative before:absolute before:inset-0 before:right-6 md:before:right-1/2 md:before:translate-x-1/2 before:h-full before:w-[2px] before:bg-gradient-to-b before:from-masada-gold/20 before:via-masada-gold/60 before:to-transparent">
+                
                 <!-- Event 1 -->
-                <div class="relative flex flex-col md:flex-row items-center justify-between mb-24 reveal">
-                    <div class="md:w-[45%] w-full md:text-left text-right md:pl-12 pb-8 md:pb-0 relative z-10 pl-16">
-                        <h3 class="text-3xl font-serif text-masada-dark mb-4 tracking-wide">החיבור למדבר וערד</h3>
-                        <p class="text-gray-500 font-light text-lg leading-relaxed">קביעת ביתו בעיר ערד. המפגש הראשוני עם השקט המדברי, הקהילה החמה, והנופים שהפכו לתפאורת חייו. כאן הקים משפחה ונטע שורשים עמוקים.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between md:odd:flex-row-reverse mb-16 md:mb-32 reveal group">
+                    <div class="absolute right-6 md:relative md:right-auto w-5 h-5 rounded-full bg-white border-[4px] border-masada-gold z-10 shadow-gold-glow shrink-0 transform translate-x-1/2 md:translate-x-0 group-odd:md:ml-[-10px] group-even:md:mr-[-10px] transition-transform duration-300 group-hover:scale-125"></div>
+                    
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-3rem)] pr-12 md:pr-0 text-right md:group-even:text-left md:group-odd:pl-16 md:group-even:pr-16 pt-2 md:pt-0">
+                        <div class="inline-block px-3 py-1 bg-masada-sand text-masada-copper text-xs font-bold tracking-widest rounded mb-4">התחלה</div>
+                        <h3 class="text-2xl md:text-4xl font-serif text-masada-night mb-4 group-hover:text-masada-copper transition-colors">שורשים בערד</h3>
+                        <p class="text-masada-stone/70 font-light text-base md:text-lg leading-relaxed">
+                            קביעת ביתו בעיר ערד. המפגש הראשוני עם השקט המדברי והקהילה החמה. כאן הקים משפחה, נטע שורשים עמוקים, והפך לחלק בלתי נפרד מהנוף האנושי והפיזי של העיר.
+                        </p>
                     </div>
-                    <div class="absolute right-[22px] md:right-1/2 transform md:translate-x-1/2 w-4 h-4 rounded-full bg-masada-gold z-20 shadow-[0_0_15px_rgba(212,175,55,0.6)] outline outline-4 outline-white"></div>
-                    <div class="md:w-[45%] w-full hidden md:block"></div>
                 </div>
 
                 <!-- Event 2 -->
-                <div class="relative flex flex-col md:flex-row-reverse items-center justify-between mb-24 reveal delay-100">
-                    <div class="md:w-[45%] w-full text-right md:pr-12 pb-8 md:pb-0 relative z-10 pl-16">
-                        <h3 class="text-3xl font-serif text-masada-copper mb-4 tracking-wide">ניהול אתר מצדה</h3>
-                        <p class="text-gray-500 font-light text-lg leading-relaxed">תחילת המסע המפואר בן כ-30 שנה. איתן לוקח את מושכות הניהול של הגן הלאומי מצדה והופך אותו ממבצר עתיק לאתר מורשת עולמי.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between md:odd:flex-row-reverse mb-16 md:mb-32 reveal delay-100 group">
+                    <div class="absolute right-6 md:relative md:right-auto w-5 h-5 rounded-full bg-white border-[4px] border-masada-copper z-10 shadow-gold-glow shrink-0 transform translate-x-1/2 md:translate-x-0 group-odd:md:ml-[-10px] group-even:md:mr-[-10px] transition-transform duration-300 group-hover:scale-125"></div>
+                    
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-3rem)] pr-12 md:pr-0 text-right md:group-even:text-left md:group-odd:pl-16 md:group-even:pr-16 pt-2 md:pt-0">
+                        <div class="inline-block px-3 py-1 bg-masada-sand text-masada-copper text-xs font-bold tracking-widest rounded mb-4">מפעל חיים</div>
+                        <h3 class="text-2xl md:text-4xl font-serif text-masada-night mb-4 group-hover:text-masada-copper transition-colors">ניהול אתר מצדה</h3>
+                        <p class="text-masada-stone/70 font-light text-base md:text-lg leading-relaxed">
+                            תחילת המסע המפואר. איתן לוקח את מושכות הניהול של הגן הלאומי מצדה. תחת ניהולו, האתר עבר מהפכה – משרידים דוממים לפנינה תיירותית ואתר מורשת עולמי מוביל ומתקדם.
+                        </p>
                     </div>
-                    <div class="absolute right-[22px] md:right-1/2 transform md:translate-x-1/2 w-4 h-4 rounded-full bg-masada-copper z-20 shadow-[0_0_15px_rgba(196,130,69,0.6)] outline outline-4 outline-white"></div>
-                    <div class="md:w-[45%] w-full hidden md:block"></div>
                 </div>
 
                 <!-- Event 3 -->
-                <div class="relative flex flex-col md:flex-row items-center justify-between reveal delay-200">
-                    <div class="md:w-[45%] w-full md:text-left text-right md:pl-12 pb-8 md:pb-0 relative z-10 pl-16">
-                        <h3 class="text-3xl font-serif text-masada-dark mb-4 tracking-wide">יקיר העיר ערד</h3>
-                        <p class="text-gray-500 font-light text-lg leading-relaxed">הוקרה מרגשת על עשייתו הציבורית, החינוכית והתרבותית למען קהילת העיר ערד. מנהיג קהילתי ואהוב על כולם.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between md:odd:flex-row-reverse reveal delay-200 group">
+                    <div class="absolute right-6 md:relative md:right-auto w-12 h-12 rounded-full bg-masada-night border-[3px] border-masada-gold z-10 shadow-lg shrink-0 transform translate-x-1/2 md:translate-x-0 flex items-center justify-center group-odd:md:ml-[-24px] group-even:md:mr-[-24px] transition-transform duration-300 group-hover:rotate-180">
+                        <i class="fas fa-star text-masada-gold text-sm"></i>
                     </div>
-                    <div class="absolute right-[14px] md:right-1/2 transform md:translate-x-1/2 w-8 h-8 rounded-full bg-masada-night z-20 flex items-center justify-center shadow-lg border border-masada-gold outline outline-4 outline-white">
-                        <i class="fas fa-star text-masada-gold text-xs"></i>
+                    
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-4rem)] pr-14 md:pr-0 text-right md:group-even:text-left md:group-odd:pl-16 md:group-even:pr-16 pt-3 md:pt-0">
+                        <div class="inline-block px-3 py-1 bg-masada-sand text-masada-copper text-xs font-bold tracking-widest rounded mb-4">הוקרה</div>
+                        <h3 class="text-2xl md:text-4xl font-serif text-masada-night mb-4 group-hover:text-masada-copper transition-colors">יקיר העיר ערד</h3>
+                        <p class="text-masada-stone/70 font-light text-base md:text-lg leading-relaxed">
+                            הוקרה מרגשת על עשייתו הציבורית, החינוכית והתרבותית הענפה. איתן הפך למנהיג קהילתי, עוגן של תרבות, ודמות אהובה שעיצבה את רוח העיר לדורות.
+                        </p>
                     </div>
-                    <div class="md:w-[45%] w-full hidden md:block"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- The Masada Era -->
-    <section id="masada" class="relative py-40 parallax-masada text-white overflow-hidden border-y border-masada-gold/20">
-        <div class="absolute inset-0 bg-gradient-to-r from-masada-night via-masada-night/80 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-masada-night/90"></div>
+    <!-- The Masada Era (Stats) -->
+    <section id="masada" class="relative py-24 md:py-32 lg:py-40 parallax-masada text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-masada-night via-masada-night/95 to-masada-night/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-transparent to-transparent"></div>
        
-        <div class="relative z-10 max-w-7xl mx-auto px-6">
-            <div class="flex flex-col lg:flex-row gap-20">
-                <div class="lg:w-1/2 reveal-right">
-                    <div class="inline-flex border border-masada-gold/40 rounded-full px-5 py-2 mb-8 items-center gap-3 backdrop-blur-sm">
-                        <i class="fas fa-mountain text-masada-gold"></i>
-                        <span class="text-xs uppercase tracking-widest text-masada-light">מורשת עולמית</span>
+        <div class="relative z-10 max-w-[85rem] mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+                
+                <div class="w-full lg:w-5/12 reveal-right text-right">
+                    <div class="inline-flex border border-masada-gold/30 rounded-full px-5 py-2 mb-8 items-center gap-3 glass-panel">
+                        <i class="fas fa-mountain text-masada-gold text-sm"></i>
+                        <span class="text-xs md:text-sm uppercase tracking-[0.15em] text-masada-light font-medium">מורשת עולמית</span>
                     </div>
-                    <h2 class="text-6xl md:text-8xl font-serif mb-8 drop-shadow-2xl leading-[1.1] font-bold">
+                    <h2 class="fluid-subtitle font-serif mb-8 drop-shadow-2xl font-bold">
                         30 שנה <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-masada-gold to-masada-light font-light italic">על ההר</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-masada-gold to-masada-light font-light italic">על ההר</span>
                     </h2>
                    
-                    <div class="space-y-6 text-xl text-gray-300 leading-loose font-light mt-10">
+                    <div class="space-y-6 text-lg md:text-xl text-gray-300 leading-relaxed font-light pl-4 lg:pl-0">
                         <p>
-                            במשך כשלושה עשורים, איתן קמפבל וההר היו אחד. עבורו, מצדה מעולם לא הייתה אוסף של עתיקות דוממות, אלא עדות חיה ונושמת לפועם הלב היהודי, סמל לגבורה ולתקומה שחייבים לספר את סיפורו בכל יום מחדש.
+                            במשך כשלושה עשורים, איתן קמפבל וההר היו אחד. עבורו, מצדה מעולם לא הייתה אוסף של עתיקות דוממות, אלא עדות חיה ונושמת לפועם הלב היהודי ולהיסטוריה שלנו.
                         </p>
                         <p>
-                            תחת שרביט הניהול המקצועי והמסור שלו, האתר הגיע לשיאים אדירים. איתן יזם, פיתח והוביל אינספור פרויקטים, והביא להכרזת האתר כאתר מורשת עולמית של אונסק"ו.
+                            תחת שרביט הניהול המקצועי והמסור שלו, יזם והוביל אינספור פרויקטים, שיקם תשתיות, דאג לרווחת העובדים, והביא להכרזה ההיסטורית של האתר כאתר מורשת עולמית.
                         </p>
                     </div>
                 </div>
 
-                <div class="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6 relative reveal-left delay-200 content-center">
-                    <div class="glass-dark p-10 rounded-xl text-right transition duration-500 hover:border-masada-gold/40">
-                        <div class="text-5xl font-serif text-masada-gold mb-4">30</div>
-                        <div class="text-lg text-white mb-2 font-medium tracking-wide">שנות ניהול</div>
-                        <div class="text-gray-400 font-light text-sm">הקפדה על כל פרט באתר הלאומי.</div>
+                <!-- Stats Grid -->
+                <div class="w-full lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 relative reveal-left delay-200">
+                    
+                    <div class="glass-dark p-8 md:p-10 rounded-xl text-right transition-all duration-500 hover:border-masada-gold/50 hover:bg-white/5 group">
+                        <div class="text-5xl md:text-6xl font-serif text-masada-gold mb-4 flex items-baseline justify-end group-hover:scale-110 transition-transform origin-right">
+                            <span class="counter font-bold" data-target="30">0</span>
+                        </div>
+                        <div class="text-lg md:text-xl text-white mb-2 font-medium tracking-wide">שנות ניהול והובלה</div>
+                        <div class="text-gray-400 font-light text-sm md:text-base leading-relaxed">הקפדה על כל אבן ופרט באתר הלאומי, באהבה אין קץ.</div>
                     </div>
-                    <div class="glass-dark p-10 rounded-xl text-right transition duration-500 hover:border-masada-gold/40 sm:translate-y-8">
-                        <div class="text-5xl font-serif text-masada-gold mb-4">2001</div>
-                        <div class="text-lg text-white mb-2 font-medium tracking-wide">אונסק"ו</div>
-                        <div class="text-gray-400 font-light text-sm">הכרזה כאתר מורשת עולמית.</div>
+                    
+                    <div class="glass-dark p-8 md:p-10 rounded-xl text-right transition-all duration-500 hover:border-masada-gold/50 hover:bg-white/5 sm:translate-y-8 group">
+                        <div class="text-5xl md:text-6xl font-serif text-masada-gold mb-4 flex items-baseline justify-end group-hover:scale-110 transition-transform origin-right">
+                            <span class="counter font-bold" data-target="2001">1990</span>
+                        </div>
+                        <div class="text-lg md:text-xl text-white mb-2 font-medium tracking-wide">הכרזת אונסק"ו</div>
+                        <div class="text-gray-400 font-light text-sm md:text-base leading-relaxed">ההישג האדיר של הפיכת מצדה לאתר מורשת עולמית רשמי.</div>
                     </div>
-                    <div class="glass-dark p-10 rounded-xl text-right transition duration-500 hover:border-masada-gold/40">
-                        <div class="text-5xl font-serif text-masada-gold mb-4"><i class="fas fa-users text-4xl"></i></div>
-                        <div class="text-lg text-white mb-2 font-medium tracking-wide">מיליוני מבקרים</div>
-                        <div class="text-gray-400 font-light text-sm">שחוו את הקסם תחת ניהולו.</div>
+                    
+                    <div class="glass-dark p-8 md:p-10 rounded-xl text-right transition-all duration-500 hover:border-masada-gold/50 hover:bg-white/5 group">
+                        <div class="text-5xl md:text-6xl font-serif text-masada-gold mb-4 flex items-center justify-end group-hover:scale-110 transition-transform origin-right">
+                            <span class="counter font-bold" data-target="25">0</span>
+                            <span class="ml-2 text-3xl font-light">M+</span>
+                        </div>
+                        <div class="text-lg md:text-xl text-white mb-2 font-medium tracking-wide">מיליוני מבקרים</div>
+                        <div class="text-gray-400 font-light text-sm md:text-base leading-relaxed">מארץ ומחו"ל שחוו את הקסם תחת ניהולו המוקפד.</div>
                     </div>
-                    <div class="glass-dark p-10 rounded-xl text-right transition duration-500 hover:border-masada-gold/40 sm:translate-y-8 bg-gradient-to-br from-masada-dark/80 to-masada-gold/10">
-                        <div class="text-5xl font-serif text-masada-gold mb-4"><i class="fas fa-graduation-cap text-4xl"></i></div>
-                        <div class="text-lg text-white mb-2 font-medium tracking-wide">חינוך לדורות</div>
-                        <div class="text-gray-400 font-light text-sm">הנחלת המורשת לנוער וחיילים.</div>
+                    
+                    <div class="glass-dark p-8 md:p-10 rounded-xl text-right transition-all duration-500 border-masada-gold/30 hover:border-masada-gold sm:translate-y-8 bg-gradient-to-br from-masada-night to-masada-gold/10 group">
+                        <div class="text-4xl md:text-5xl text-masada-gold mb-6 text-right group-hover:-translate-y-2 transition-transform">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="text-lg md:text-xl text-white mb-2 font-medium tracking-wide">חינוך לדורות</div>
+                        <div class="text-gray-400 font-light text-sm md:text-base leading-relaxed">הנחלת מורשת מצדה לרבבות בני נוער, חיילים ותלמידים.</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Photo Gallery with Lightbox -->
-    <section id="gallery" class="py-32 bg-masada-sand text-masada-dark relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20 reveal">
-                <h2 class="text-5xl md:text-7xl font-serif text-masada-dark mb-4">רגעים שנחקקו</h2>
-                <div class="w-20 h-[1px] bg-masada-gold mx-auto my-6"></div>
-                <p class="text-xl text-masada-stone font-light">תמונות מההר, מהבמה ומהחיים</p>
+    <!-- Photo Gallery -->
+    <section id="gallery" class="py-24 md:py-32 lg:py-40 bg-masada-sand text-masada-dark relative border-b border-masada-gold/10">
+        <div class="max-w-[85rem] mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 md:mb-24 reveal">
+                <span class="text-masada-copper font-semibold tracking-[0.2em] uppercase text-xs md:text-sm mb-4 block">אלבום זיכרונות</span>
+                <h2 class="fluid-subtitle font-serif text-masada-night font-bold mb-6">רגעים שנחקקו באבן</h2>
+                <div class="w-16 md:w-24 h-[2px] bg-masada-gold mx-auto my-6"></div>
+                <p class="text-lg md:text-xl text-masada-stone/80 font-light max-w-2xl mx-auto px-4">מבט אל תחנות חייו, פועלו על ההר, והחיבור העמוק לאנשים ולאדמת המדבר.</p>
             </div>
 
-            <!-- Premium Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
+            <!-- Masonry-like CSS Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-[250px] md:auto-rows-[320px]">
                 
-                <div class="gallery-item row-span-2 reveal shadow-premium" onclick="openLightbox(this)">
+                <div class="gallery-item sm:col-span-2 lg:col-span-2 row-span-1 lg:row-span-2 reveal shadow-lg" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1601389816027-e4359489fdfc?auto=format&fit=crop&q=80&w=1200" alt="מצדה מלמעלה" class="gallery-img w-full h-full object-cover" style="object-position: center 30%;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night/95 via-masada-night/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-6 md:p-10">
+                        <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <span class="block text-masada-gold text-xs uppercase tracking-[0.2em] mb-2">אתר מורשת עולמי</span>
+                            <span class="text-white font-serif text-2xl md:text-4xl drop-shadow-md">שומר ההר</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal delay-100 shadow-lg" onclick="openLightbox(this)">
                     <img src="https://i.ytimg.com/vi/j0GvYrNug1k/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgWShVMA8=&rs=AOn4CLDN2rYvzOaUQ7Nammc62wOE8yFtAQ" alt="זיכרון יקר" class="gallery-img w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
-                        <span class="text-white font-serif text-2xl drop-shadow-md">זיכרון יקר</span>
-                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/80 text-4xl opacity-0 hover:opacity-100 transition-opacity duration-300"><i class="fas fa-expand"></i></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night/95 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-6 md:p-8">
+                        <span class="text-white font-serif text-xl md:text-2xl drop-shadow-md">חיוך שלא נשכח</span>
                     </div>
                 </div>
 
-                <div class="gallery-item reveal delay-100 shadow-premium" onclick="openLightbox(this)">
-                    <img src="https://i.ytimg.com/vi/795d1y9HQoA/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgVihXMA8=&rs=AOn4CLDnOBWgG6w8bY3rZ3xaqfpT3Rd6dA" alt="מנגינת חייו" class="gallery-img w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
-                        <span class="text-white font-serif text-2xl drop-shadow-md">מנגינת חייו</span>
+                <div class="gallery-item reveal delay-200 shadow-lg" onclick="openLightbox(this)">
+                    <img src="https://i.ytimg.com/vi/795d1y9HQoA/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgVihXMA8=&rs=AOn4CLDnOBWgG6w8bY3rZ3xaqfpT3Rd6dA" alt="מנגינת חייו" class="gallery-img w-full h-full object-cover object-top">
+                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night/95 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-6 md:p-8">
+                        <span class="text-white font-serif text-xl md:text-2xl drop-shadow-md">מנגינת המדבר</span>
                     </div>
                 </div>
 
-                <div class="gallery-item reveal delay-200 shadow-premium" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1544199583-04987f2824e4?auto=format&fit=crop&q=80&w=800" alt="נופי יהודה" class="gallery-img w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
-                        <span class="text-white font-serif text-2xl drop-shadow-md">נופי יהודה</span>
-                    </div>
-                </div>
-
-                <div class="gallery-item md:col-span-2 reveal delay-300 shadow-premium" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1601389816027-e4359489fdfc?auto=format&fit=crop&q=80&w=1200" alt="אתר מורשת עולמית" class="gallery-img w-full h-full object-cover" style="object-position: center 30%;">
-                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
-                        <span class="text-white font-serif text-2xl drop-shadow-md">אתר מורשת עולמית</span>
+                <div class="gallery-item sm:col-span-2 lg:col-span-3 row-span-1 md:row-span-2 reveal delay-300 shadow-lg" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1544199583-04987f2824e4?auto=format&fit=crop&q=80&w=2000" alt="נופי יהודה" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-masada-night/95 via-masada-night/40 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="text-center transform scale-95 group-hover:scale-100 transition-transform duration-700">
+                            <i class="fas fa-search-plus text-white/50 text-3xl md:text-4xl mb-4"></i>
+                            <span class="block text-white font-serif text-2xl md:text-4xl drop-shadow-lg">מרחבי יהודה שכה אהב</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -470,149 +573,237 @@
     </section>
 
     <!-- Lightbox Modal -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-masada-night/95 hidden flex items-center justify-center opacity-0 transition-opacity duration-500 backdrop-blur-md">
-        <button onclick="closeLightbox()" class="absolute top-8 right-8 text-white/50 hover:text-masada-gold text-5xl transition-colors duration-300 z-50">&times;</button>
-        <div class="relative max-w-6xl w-full mx-4 flex flex-col items-center">
-            <img id="lightbox-img" src="" class="max-h-[80vh] max-w-full object-contain rounded-sm shadow-2xl border border-white/10" alt="Full screen image">
-            <p id="lightbox-caption" class="text-masada-gold font-serif text-3xl tracking-wide mt-8 drop-shadow-md"></p>
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-masada-night/98 hidden flex flex-col items-center justify-center opacity-0 transition-opacity duration-500 backdrop-blur-xl">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-masada-gold text-4xl md:text-6xl transition-all duration-300 z-50 focus:outline-none hover:rotate-90">&times;</button>
+        
+        <div class="relative w-full h-full max-w-7xl mx-auto flex flex-col items-center justify-center p-4 md:p-10">
+            <img id="lightbox-img" src="" class="max-h-[75vh] md:max-h-[85vh] max-w-full object-contain rounded shadow-2xl border border-white/10" alt="תצוגה מוגדלת">
+            <div class="mt-6 md:mt-10 text-center">
+                <p id="lightbox-caption" class="text-masada-gold font-serif text-2xl md:text-3xl tracking-wide drop-shadow-md font-light"></p>
+            </div>
         </div>
     </div>
 
     <!-- Cloud Guestbook / Memories -->
-    <section id="guestbook" class="py-32 bg-masada-night relative border-t border-masada-gold/20">
-        <!-- Background subtle glow -->
-        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[800px] h-[400px] bg-masada-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+    <section id="guestbook" class="py-24 md:py-32 lg:py-40 bg-[#0A0807] relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[80vw] h-[400px] bg-masada-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="max-w-[85rem] mx-auto px-6 lg:px-12 relative z-10">
             
-            <div class="text-center mb-16 reveal">
-                <i class="fas fa-feather-alt text-masada-gold text-4xl mb-6 drop-shadow-md"></i>
-                <h2 class="text-5xl md:text-7xl font-serif text-white mb-6">ספר הזכרונות</h2>
-                <p class="text-masada-light/80 text-xl font-light tracking-wide">מוזמנים לשתף סיפור, מחשבה או מילות פרידה. הזיכרון יישמר לעד.</p>
+            <div class="text-center mb-16 md:mb-24 reveal">
+                <div class="inline-block p-5 rounded-full bg-masada-gold/5 border border-masada-gold/20 mb-8 shadow-inner-gold">
+                    <i class="fas fa-feather-alt text-masada-gold text-2xl md:text-3xl"></i>
+                </div>
+                <h2 class="fluid-subtitle font-serif text-white mb-6 font-bold">ספר הזכרונות</h2>
+                <p class="text-masada-light/60 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto px-4 leading-relaxed">
+                    מילים, סיפורים, ומחשבות פרידה. מוזמנים לשתף ולהאיר את מורשתו. מילותיכם נשמרות לעד כחלק מהזיכרון הקולקטיבי.
+                </p>
             </div>
 
             <!-- Form -->
-            <div class="bg-masada-dark/80 backdrop-blur-xl rounded-xl shadow-2xl border border-masada-gold/20 p-10 md:p-16 mb-20 reveal mx-auto max-w-4xl">
-                <form id="memory-form" class="space-y-10">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                        <div class="space-y-2">
-                            <label class="block text-masada-gold font-medium text-sm uppercase tracking-widest">שם מלא *</label>
-                            <input type="text" id="guestName" required class="w-full px-0 py-3 bg-transparent border-b border-gray-600 focus:outline-none focus:border-masada-gold transition-all duration-300 text-xl text-white placeholder-gray-600" placeholder="שמך">
+            <div class="bg-[#12100E] rounded-xl shadow-2xl border border-masada-gold/10 p-8 md:p-16 mb-24 reveal mx-auto max-w-4xl relative">
+                <!-- Decorative corner -->
+                <div class="absolute top-0 left-0 w-24 h-24 bg-masada-gold/5 border-b border-r border-masada-gold/10 rounded-br-3xl pointer-events-none"></div>
+                
+                <form id="memory-form" class="space-y-10 md:space-y-12 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+                        <!-- Floating Label Input -->
+                        <div class="relative group">
+                            <input type="text" id="guestName" required class="block w-full px-0 py-3 text-lg md:text-xl text-white bg-transparent border-0 border-b border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-masada-gold peer transition-colors" placeholder=" ">
+                            <label class="absolute text-sm md:text-base text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[right] peer-focus:right-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 peer-focus:text-masada-gold">שם מלא *</label>
                         </div>
-                        <div class="space-y-2">
-                            <label class="block text-masada-gold font-medium text-sm uppercase tracking-widest">קשר לאיתן</label>
-                            <input type="text" id="guestRelation" class="w-full px-0 py-3 bg-transparent border-b border-gray-600 focus:outline-none focus:border-masada-gold transition-all duration-300 text-xl text-white placeholder-gray-600" placeholder="חבר / עמית / משפחה">
+                        
+                        <div class="relative group">
+                            <input type="text" id="guestRelation" class="block w-full px-0 py-3 text-lg md:text-xl text-white bg-transparent border-0 border-b border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-masada-gold peer transition-colors" placeholder=" ">
+                            <label class="absolute text-sm md:text-base text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[right] peer-focus:right-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 peer-focus:text-masada-gold">איך הכרתם? (אופציונלי)</label>
                         </div>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="block text-masada-gold font-medium text-sm uppercase tracking-widest">הזיכרון שלך *</label>
-                        <textarea id="guestMemory" required rows="4" class="w-full px-4 py-4 bg-masada-night/50 border border-gray-700 rounded-md focus:outline-none focus:border-masada-gold transition-all duration-300 resize-none text-xl leading-relaxed text-white placeholder-gray-600" placeholder="המילים שלך כאן..."></textarea>
                     </div>
                     
-                    <div class="text-center pt-4">
-                        <button type="submit" id="submitBtn" class="group relative px-14 py-4 bg-transparent border border-masada-gold text-masada-gold hover:bg-masada-gold hover:text-masada-night font-serif text-2xl rounded-full transition-all duration-500 overflow-hidden">
-                            <span class="relative z-10 flex items-center justify-center gap-3">
-                                <i class="fas fa-pencil-alt text-lg"></i>
-                                <span>הוספת זיכרון</span>
+                    <div class="relative group pt-2">
+                        <textarea id="guestMemory" required rows="5" class="block w-full px-4 py-4 text-lg md:text-xl text-white bg-[#0A0807] border border-white/10 rounded-md appearance-none focus:outline-none focus:ring-1 focus:ring-masada-gold focus:border-masada-gold peer transition-all resize-none shadow-inner" placeholder=" "></textarea>
+                        <label class="absolute text-sm md:text-base text-white/40 duration-300 transform -translate-y-4 scale-75 top-6 right-4 z-10 origin-[right] peer-focus:right-4 bg-[#12100E] px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:bg-transparent peer-focus:scale-90 peer-focus:-translate-y-9 peer-focus:text-masada-gold">הזיכרון, הסיפור או המילה שלך *</label>
+                    </div>
+                    
+                    <div class="text-center pt-6">
+                        <button type="submit" id="submitBtn" class="w-full md:w-auto px-12 md:px-16 py-4 bg-transparent border border-masada-gold text-masada-gold hover:bg-masada-gold hover:text-masada-night font-serif text-xl rounded-full transition-all duration-500 overflow-hidden group focus:outline-none focus:ring-4 focus:ring-masada-gold/30">
+                            <span class="relative z-10 flex items-center justify-center gap-3 font-bold tracking-wide">
+                                <i class="fas fa-paper-plane text-base transform group-hover:-translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                <span>הוספת זיכרון לספר</span>
                             </span>
                         </button>
                     </div>
-                    <div id="form-message" class="text-center text-masada-gold text-lg mt-4 hidden transition-opacity duration-300"></div>
+                    <!-- Custom Message Display -->
+                    <div id="form-message" class="text-center text-lg mt-6 hidden transition-opacity duration-300 font-medium px-4 py-3 rounded-lg border"></div>
                 </form>
             </div>
 
             <!-- Memories Display Grid -->
-            <div class="text-center mb-12">
-                <h3 class="text-3xl font-serif text-masada-sand border-b border-masada-gold/30 inline-block pb-3">זיכרונות שעלו</h3>
+            <div class="text-center mb-16 reveal">
+                <h3 class="text-2xl md:text-4xl font-serif text-masada-light flex items-center justify-center gap-6">
+                    <span class="w-16 h-px bg-masada-gold/30"></span>
+                    דפי הזיכרון
+                    <span class="w-16 h-px bg-masada-gold/30"></span>
+                </h3>
             </div>
             
-            <div id="loading-memories" class="text-center py-10">
+            <div id="loading-memories" class="text-center py-16">
                 <div class="loader-ring"></div>
-                <p class="text-masada-light mt-4 text-sm tracking-widest font-light">טוען זיכרונות...</p>
+                <p class="text-masada-gold/60 mt-6 text-sm tracking-[0.2em] font-light animate-pulse">פותח את ספר הזכרונות...</p>
             </div>
 
-            <div id="memories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Memories will be dynamically injected here by Firebase -->
+            <!-- CSS Grid for Cards -->
+            <div id="memories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Injected via Firebase -->
             </div>
-
         </div>
     </section>
 
-    <footer class="bg-[#050505] text-masada-sand py-24 text-center relative border-t border-masada-gold/30">
+    <footer class="bg-[#050403] text-masada-sand py-20 md:py-32 text-center relative border-t border-white/5">
         <div class="max-w-4xl mx-auto px-6 reveal">
-            <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white tracking-widest font-light">יהי זכרו ברוך</h2>
-            <p class="text-masada-gold mb-16 text-xl md:text-2xl font-light tracking-[0.2em]">איתן קמפבל ז"ל | 1955 - 2025</p>
+            <h2 class="text-3xl md:text-5xl font-serif mb-6 text-white tracking-widest font-light">יהי זכרו ברוך</h2>
+            <p class="text-masada-gold mb-12 md:mb-16 text-lg md:text-2xl font-light tracking-[0.2em]">איתן קמפבל ז"ל <span class="mx-2 opacity-50">|</span> 1955 - 2025</p>
            
-            <div class="w-24 h-[1px] bg-masada-stone mx-auto mb-16"></div>
+            <div class="flex justify-center mb-16 opacity-30">
+                <svg class="w-12 h-12 text-masada-gold" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/>
+                </svg>
+            </div>
            
-            <p class="text-sm text-gray-500 font-sans tracking-widest font-light uppercase">
-                &copy; <span id="year"></span> מוקדש באהבה
+            <p class="text-xs md:text-sm text-gray-500 font-sans tracking-[0.15em] font-light uppercase">
+                &copy; <span id="year"></span> מוקדש באהבה גדולה למשפחה
             </p>
         </div>
     </footer>
 
     <script>
-        // Update copyright year
+        // Set Year
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Navbar Scroll Effect
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const b1 = document.getElementById('bar1');
+        const b2 = document.getElementById('bar2');
+        const b3 = document.getElementById('bar3');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('invisible');
+            if (isOpen) {
+                mobileMenu.classList.remove('invisible', 'opacity-0');
+                mobileMenu.classList.add('active', 'opacity-100');
+                document.body.style.overflow = 'hidden'; 
+                // X animation
+                b1.style.transform = 'translateY(0) rotate(45deg)';
+                b2.style.opacity = '0';
+                b3.style.transform = 'translateY(0) rotate(-45deg)';
+            } else {
+                mobileMenu.classList.remove('active', 'opacity-100');
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => mobileMenu.classList.add('invisible'), 500); 
+                document.body.style.overflow = ''; 
+                // Reset hamburger
+                b1.style.transform = 'translateY(-6px)';
+                b2.style.opacity = '1';
+                b3.style.transform = 'translateY(6px)';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(!mobileMenu.classList.contains('invisible')) toggleMenu();
+            });
+        });
+
+        // Navbar Glassmorphism on Scroll
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
-                nav.classList.add('bg-masada-night/95', 'backdrop-blur-md', 'shadow-premium', 'py-3', 'border-b', 'border-white/5');
-                nav.classList.remove('py-5', 'border-transparent');
+                nav.classList.add('bg-masada-night/95', 'backdrop-blur-lg', 'shadow-premium', 'py-3', 'border-b', 'border-white/5');
+                nav.classList.remove('py-5', 'lg:py-6', 'border-transparent');
             } else {
-                nav.classList.remove('bg-masada-night/95', 'backdrop-blur-md', 'shadow-premium', 'py-3', 'border-b', 'border-white/5');
-                nav.classList.add('py-5', 'border-transparent');
+                nav.classList.remove('bg-masada-night/95', 'backdrop-blur-lg', 'shadow-premium', 'py-3', 'border-b', 'border-white/5');
+                nav.classList.add('py-5', 'lg:py-6', 'border-transparent');
             }
         });
 
-        // Intersection Observer for Reveal Animations
+        // Intersection Observers (Reveal Animations & Counters)
         document.addEventListener("DOMContentLoaded", () => {
-            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
-            const observer = new IntersectionObserver((entries, observer) => {
+            // Reveal Elements
+            const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
                         observer.unobserve(entry.target); 
                     }
                 });
-            }, observerOptions);
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
-            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-            revealElements.forEach(el => observer.observe(el));
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+            // Stat Counters
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        let count = 0; // Always start from 0 on view
+                        const duration = 2500; 
+                        const increment = target / (duration / 16);
+
+                        const updateCount = () => {
+                            count += increment;
+                            if (count < target) {
+                                entry.target.innerText = Math.ceil(count);
+                                requestAnimationFrame(updateCount);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.8 });
+            
+            counters.forEach(counter => counterObserver.observe(counter));
         });
 
-        // Lightbox Logic
+        // Lightbox Gallery Logic
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
 
-        function openLightbox(element) {
+        window.openLightbox = function(element) {
             const img = element.querySelector('img');
-            const caption = element.querySelector('span').innerText;
+            const captionSpans = element.querySelectorAll('span');
+            const caption = captionSpans[captionSpans.length - 1].innerText;
             
             lightboxImg.src = img.src;
             lightboxCaption.innerText = caption;
             
             lightbox.classList.remove('hidden');
-            // Small delay to allow display:block to apply before animating opacity
-            setTimeout(() => {
+            document.body.style.overflow = 'hidden';
+            
+            // Allow display block to apply before animating opacity
+            requestAnimationFrame(() => {
                 lightbox.classList.remove('opacity-0');
                 lightbox.classList.add('opacity-100');
-            }, 10);
+            });
         }
 
-        function closeLightbox() {
+        window.closeLightbox = function() {
             lightbox.classList.remove('opacity-100');
             lightbox.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            
             setTimeout(() => {
                 lightbox.classList.add('hidden');
                 lightboxImg.src = '';
-            }, 500); // match transition duration
+            }, 500); 
         }
 
-        // Close lightbox on clicking outside image
         lightbox.addEventListener('click', (e) => {
             if(e.target === lightbox) closeLightbox();
         });
@@ -622,35 +813,33 @@
     </script>
 
     <script type="module">
-        // Import Firebase v11.6.1 SDKs
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Environment globals provided by the system
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'demo-eitan-memorial';
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        
-        // Strict path rule enforcement
         const COLLECTION_PATH = `artifacts/${appId}/public/data/guestbookMemories`;
         
         let db = null;
         let auth = null;
         let user = null;
 
-        // UI Elements
         const form = document.getElementById('memory-form');
         const submitBtn = document.getElementById('submitBtn');
         const formMsg = document.getElementById('form-message');
         const memoriesGrid = document.getElementById('memories-grid');
         const loadingIndicator = document.getElementById('loading-memories');
 
-        // Helper to show custom messages (replacing alert())
         function showMessage(msg, isError = false) {
             formMsg.innerText = msg;
-            formMsg.className = `text-center text-lg mt-4 transition-opacity duration-300 ${isError ? 'text-red-400' : 'text-masada-gold'}`;
+            formMsg.className = `text-center text-lg mt-6 px-4 py-3 rounded-lg border transition-opacity duration-300 font-medium ${isError ? 'bg-red-900/20 text-red-400 border-red-500/30' : 'bg-masada-gold/10 text-masada-gold border-masada-gold/30'}`;
             formMsg.classList.remove('hidden');
             setTimeout(() => { formMsg.classList.add('hidden'); }, 5000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag] || tag));
         }
 
         function renderMemories(docs) {
@@ -658,55 +847,43 @@
             memoriesGrid.innerHTML = '';
             
             if (docs.length === 0) {
-                memoriesGrid.innerHTML = `<div class="col-span-full text-center text-masada-light/60 font-light text-lg py-10">היו הראשונים לכתוב זיכרון...</div>`;
+                memoriesGrid.innerHTML = `<div class="col-span-full text-center text-masada-light/30 font-light text-xl py-12">הספר ממתין למילה הראשונה שלכם...</div>`;
                 return;
             }
 
-            // Sort in memory (Rule 2: No complex queries in Firestore)
             docs.sort((a, b) => b.timestamp - a.timestamp);
 
             docs.forEach((doc, index) => {
                 const dateStr = new Date(doc.timestamp).toLocaleDateString('he-IL');
-                
                 const card = document.createElement('div');
-                // Create a premium glass card design
-                card.className = `glass-dark p-8 rounded-xl border border-masada-gold/20 shadow-lg relative transform transition duration-500 hover:-translate-y-2 hover:shadow-gold-glow reveal active delay-${(index % 3) * 100}`;
+                
+                // Premium Card UI - "Parchment/Letter" style
+                card.className = `bg-[#151210] p-8 md:p-10 rounded-lg border border-white/5 shadow-premium relative transform transition-all duration-500 hover:-translate-y-2 hover:border-masada-gold/20 reveal active flex flex-col justify-between h-full group`;
+                card.style.animationDelay = `${(index % 3) * 100}ms`;
                 
                 card.innerHTML = `
-                    <div class="absolute top-6 right-6 opacity-20">
-                        <i class="fas fa-quote-right text-4xl text-masada-gold"></i>
+                    <div>
+                        <div class="absolute top-5 left-5 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <i class="fas fa-quote-left text-6xl text-masada-gold"></i>
+                        </div>
+                        <div class="mb-6 pb-4 border-b border-white/5 relative z-10">
+                            <h4 class="text-xl md:text-2xl font-serif text-masada-gold mb-1 font-bold">${escapeHTML(doc.name)}</h4>
+                            ${doc.relation ? `<span class="text-sm text-masada-light/40 tracking-wider">${escapeHTML(doc.relation)}</span>` : '<span class="text-sm opacity-0">.</span>'}
+                        </div>
+                        <p class="text-gray-300/80 font-light leading-relaxed text-base md:text-lg mb-8 relative z-10 whitespace-pre-wrap">${escapeHTML(doc.memory)}</p>
                     </div>
-                    <div class="mb-6 pb-4 border-b border-white/10 relative z-10">
-                        <h4 class="text-2xl font-serif text-masada-gold mb-1">${escapeHTML(doc.name)}</h4>
-                        ${doc.relation ? `<span class="text-sm text-masada-light/60 tracking-wider">${escapeHTML(doc.relation)}</span>` : ''}
-                    </div>
-                    <p class="text-gray-300 font-light leading-relaxed text-lg mb-6 relative z-10">
-                        "${escapeHTML(doc.memory).replace(/\n/g, '<br>')}"
-                    </p>
-                    <div class="text-xs text-gray-500 tracking-widest relative z-10">
-                        ${dateStr}
+                    <div class="flex justify-between items-center text-xs text-masada-gold/30 tracking-[0.1em] relative z-10 mt-auto pt-4">
+                        <span>${dateStr}</span>
+                        <i class="fas fa-leaf text-[10px]"></i>
                     </div>
                 `;
                 memoriesGrid.appendChild(card);
             });
         }
 
-        // Basic HTML escaper to prevent XSS
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
-                tag => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    "'": '&#39;',
-                    '"': '&quot;'
-                }[tag] || tag)
-            );
-        }
-
         async function initFirebase() {
             if (!firebaseConfig) {
-                showMessage("חיבור למסד נתונים לא הוגדר בסביבה זו.", true);
+                showMessage("תצוגה מקדימה - חיבור למסד הנתונים מנותק.", true);
                 loadingIndicator.classList.add('hidden');
                 return;
             }
@@ -716,7 +893,6 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // Rule 3: Auth before Queries
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -724,40 +900,29 @@
                 }
                 user = auth.currentUser;
 
-                if (!user) {
-                    throw new Error("שגיאת התחברות לחשבון אורח");
-                }
-
-                // Start listening to the collection (Rule 1 & 2 applied)
                 const colRef = collection(db, COLLECTION_PATH);
                 onSnapshot(colRef, (snapshot) => {
                     const docs = [];
                     snapshot.forEach((doc) => {
                         const data = doc.data();
-                        // handle cases where timestamp might not be set yet locally
                         const timestamp = data.timestamp ? data.timestamp : Date.now();
                         docs.push({ id: doc.id, ...data, timestamp });
                     });
                     renderMemories(docs);
                 }, (error) => {
                     console.error("Firestore error:", error);
-                    showMessage("שגיאה בטעינת הזיכרונות", true);
                     loadingIndicator.classList.add('hidden');
                 });
-
             } catch (error) {
                 console.error("Firebase init failed:", error);
-                showMessage("תקלה בחיבור למערכת, אנא נסו שוב מאוחר יותר.", true);
                 loadingIndicator.classList.add('hidden');
             }
         }
 
-        // Handle form submission
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
             if (!user || !db) {
-                showMessage("המערכת אינה מחוברת, לא ניתן לשמור.", true);
+                showMessage("המערכת אינה מחוברת כעת.", true);
                 return;
             }
 
@@ -768,34 +933,26 @@
             if (!name || !memory) return;
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<div class="loader-ring" style="width:24px;height:24px;"></div>';
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loader-ring" style="width:24px;height:24px;margin:auto;"></div>';
 
             try {
                 const colRef = collection(db, COLLECTION_PATH);
-                await addDoc(colRef, {
-                    name,
-                    relation,
-                    memory,
-                    userId: user.uid,
-                    timestamp: Date.now() // Use client timestamp for simple sorting in memory
-                });
-
+                await addDoc(colRef, { name, relation, memory, userId: user.uid, timestamp: Date.now() });
                 form.reset();
-                showMessage("תודה. הזיכרון שלך נשמר בהצלחה.");
+                document.getElementById('guestName').blur();
+                document.getElementById('guestRelation').blur();
+                document.getElementById('guestMemory').blur();
+                showMessage("תודה רבה. מילותיך היקרות נוספו לספר הזכרונות.");
             } catch (error) {
                 console.error("Add doc error:", error);
-                showMessage("אירעה שגיאה בשמירת הזיכרון, אנא נסו שוב.", true);
+                showMessage("אירעה שגיאה. אנא נסה שוב.", true);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `
-                    <span class="relative z-10 flex items-center justify-center gap-3">
-                        <i class="fas fa-pencil-alt text-lg"></i>
-                        <span>הוספת זיכרון</span>
-                    </span>`;
+                submitBtn.innerHTML = originalBtnHTML;
             }
         });
 
-        // Start initialization
         initFirebase();
     </script>
 </body>
